@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect } from 'react';
@@ -10,13 +9,14 @@ import { User, Smartphone, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
-import type { User as UserType } from './GiveawayClient';
 import { registerUserAction, RegistrationState } from '@/app/actions';
 
 const FormSchema = z.object({
   name: z.string().min(2, { message: 'অনুগ্রহ করে একটি সঠিক নাম লিখুন।' }),
   mobile: z.string().regex(/^[0-9]{11}$/, { message: 'সঠিক ১১ ডিজিটের মোবাইল নাম্বার দিন।' }),
 });
+
+type UserType = { name: string; mobile: string; };
 
 type RegistrationFormProps = {
   onRegistrationSuccess: (user: UserType) => void;

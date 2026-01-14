@@ -1,7 +1,16 @@
-
 import Leaderboard from "./Leaderboard";
 import Comments from "./Comments";
-import type { User, Comment } from "./GiveawayClient";
+
+type User = {
+    uid: string;
+    name: string;
+}
+type Comment = { 
+    name: string; 
+    text: string; 
+    time: string; 
+    participantId: string;
+};
 
 type SocialProofProps = {
     user: User | null;

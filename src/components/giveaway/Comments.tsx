@@ -1,11 +1,21 @@
-
 'use client';
 
 import { useState } from 'react';
 import { MessageCircle, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import type { User, Comment } from './GiveawayClient';
+
+type User = {
+  uid: string;
+  name: string;
+}
+
+type Comment = { 
+  name: string; 
+  text: string; 
+  time: string; 
+  participantId: string;
+};
 
 type CommentsProps = {
     user: User | null;

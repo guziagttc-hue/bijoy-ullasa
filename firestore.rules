@@ -1,129 +1,18 @@
-/**
- * @file firestore.rules
- * @description Firestore Security Rules for the Bijoy Ullash giveaway application.
- *
- * ## Core Philosophy
- * This ruleset enforces a strict user-ownership model. All data is scoped to
- * a specific participant and is considered private. A user (participant) can
- * only access data that exists under their own unique ID in the database path
- * (`/participants/{userId}`). This prevents participants from reading or writing
- * each other's data.
- *
- * ## Data Structure
- * The data is organized under a single top-level collection: `/participants`.
- * Each participant is a document within this collection, identified by their
- * Firebase Authentication UID. All related data, such as comments and leaderboard
- * stats, are stored in subcollections under that participant's document.
- * - /participants/{participantId}
- * - /participants/{participantId}/comments/{commentId}
- * - /participants/{participantId}/leaderboardEntry/{entryDocId}
- *
- * ## Key Security Decisions
- * - **No User Listing**: Listing the top-level `/participants` collection is
- *   explicitly disabled. This is a critical security measure to prevent any
- *   user from scraping the personal information (like names and mobile numbers)
- *   of all other participants.
- * - **Admin Access**: There are no special "admin" roles defined in these rules.
- *   Administrative tasks, such as invalidating a participant, should be handled
- *   through a trusted server environment using the Firebase Admin SDK, which
- *   bypasses these rules.
- * - **Strict Path-Based Ownership**: All rules rely on the `participantId` in
- *   the document path matching the authenticated user's UID. This is the primary
- *   mechanism for data protection.
- *
- * ## Denormalization for Authorization
- * The rules leverage denormalized data for simple and performant checks. For
- * example, when a user creates a comment, the rules ensure that the `participantId`
- * field inside the new comment document matches the user's UID and the path. This
- * establishes a permanent, verifiable link for ownership without needing slow
- * `get()` calls to parent documents.
- *
- * ## Structural Segregation
- * While all data lives under `/participants`, the use of subcollections for
- * different data types (comments, leaderboard) provides clear structural
- * separation and allows for granular security rules on each data type.
- */
+
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    // -------------------------------------------------------------------------
-    // Helper Functions
-    // -------------------------------------------------------------------------
-
-    /**
-     * Checks if the user is authenticated.
-     */
-    function isSignedIn() {
-      return request.auth != null;
-    }
-
-    /**
-     * Checks if the authenticated user's UID matches the provided userId.
-     * This is the primary function for verifying document ownership.
-     */
-    function isOwner(userId) {
-      return isSignedIn() && request.auth.uid == userId;
-    }
-
-    /**
-     * Checks for ownership on an existing document. Used for update and delete
-     * operations to prevent acting on documents that do not exist.
-     */
-    function isExistingOwner(userId) {
-      return isOwner(userId) && resource != null;
-    }
-
-    // -------------------------------------------------------------------------
-    // Collection Rules
-    // -------------------------------------------------------------------------
-
-    /**
-     * @description Rules for the top-level `participants` collection. A participant
-     *              can create their own document, and read, update, or delete it.
-     * @path /participants/{participantId}
-     * @allow (create) An authenticated user can create their own participant profile.
-     * @deny (list) No user is allowed to list all participants to protect PII.
-     * @principle Restricts access to a user's own data tree and prevents data scraping.
-     */
+  
+    // Allow public read access to comments and participants for the giveaway app
     match /participants/{participantId} {
-      allow get: if isOwner(participantId);
-      allow list: if false;
-      allow create: if isOwner(participantId) && request.resource.data.id == participantId;
-      allow update: if isExistingOwner(participantId) && request.resource.data.id == resource.data.id;
-      allow delete: if isExistingOwner(participantId);
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == participantId;
+    }
 
-      /**
-       * @description Rules for a participant's comments. A participant can manage
-       *              their own comments but cannot see or modify others' comments.
-       * @path /participants/{participantId}/comments/{commentId}
-       * @allow (create) The participant can post a new comment under their own profile.
-       * @deny (get) A user cannot read a comment belonging to another participant.
-       * @principle Enforces inherited document ownership for all write operations.
-       */
-      match /comments/{commentId} {
-        allow get: if isOwner(participantId);
-        allow list: if isOwner(participantId);
-        allow create: if isOwner(participantId) && request.resource.data.participantId == participantId;
-        allow update: if isExistingOwner(participantId) && request.resource.data.participantId == resource.data.participantId;
-        allow delete: if isExistingOwner(participantId);
-      }
-
-      /**
-       * @description Rules for a participant's single leaderboard entry. Each
-       *              participant can have their own entry, which they can manage.
-       * @path /participants/{participantId}/leaderboardEntry/{entryDocId}
-       * @allow (update) The participant can update their own leaderboard entry.
-       * @deny (create) A user cannot create a leaderboard entry for another participant.
-       * @principle Validates relational integrity between a subcollection document and its parent.
-       */
-      match /leaderboardEntry/{entryDocId} {
-        allow get: if isOwner(participantId);
-        allow list: if isOwner(participantId);
-        allow create: if isOwner(participantId) && request.resource.data.participantId == participantId;
-        allow update: if isExistingOwner(participantId) && request.resource.data.participantId == resource.data.participantId;
-        allow delete: if isExistingOwner(participantId);
-      }
+    match /comments/{commentId} {
+      allow read: if true;
+      allow create: if request.auth != null;
     }
   }
 }

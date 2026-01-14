@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "Participant": {
@@ -62,7 +63,11 @@
         },
         "participantId": {
           "type": "string",
-          "description": "Reference to the Participant who made the comment. (Relationship: Participant 1:N Comment)"
+          "description": "Reference to the Participant who made the comment."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the participant who made the comment."
         },
         "text": {
           "type": "string",
@@ -77,51 +82,14 @@
       "required": [
         "id",
         "participantId",
+        "name",
         "text",
         "timestamp"
-      ]
-    },
-    "LeaderboardEntry": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "LeaderboardEntry",
-      "type": "object",
-      "description": "Represents an entry in the leaderboard, showing participants ranked by share count.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the leaderboard entry."
-        },
-        "participantId": {
-          "type": "string",
-          "description": "Reference to the Participant in this leaderboard entry. (Relationship: Participant 1:1 LeaderboardEntry)"
-        },
-        "shareCount": {
-          "type": "number",
-          "description": "The participant's share count, used for ranking.",
-          "format": "integer"
-        },
-        "rank": {
-          "type": "number",
-          "description": "The participant's rank on the leaderboard.",
-          "format": "integer"
-        },
-        "lastUpdated": {
-          "type": "string",
-          "description": "The date and time the Leaderboard entry was last updated.",
-          "format": "date-time"
-        }
-      },
-      "required": [
-        "id",
-        "participantId",
-        "shareCount",
-        "rank"
       ]
     }
   },
   "auth": {
     "providers": [
-      "password",
       "anonymous"
     ]
   },
@@ -134,52 +102,19 @@
           "schema": {
             "$ref": "#/backend/entities/Participant"
           },
-          "description": "Stores participant data. Includes denormalized participantId for authorization independence.",
-          "params": [
-            {
-              "name": "participantId",
-              "description": "The unique identifier for the participant."
-            }
-          ]
+          "description": "Stores participant data."
         }
       },
       {
-        "path": "/participants/{participantId}/comments/{commentId}",
+        "path": "/comments/{commentId}",
         "definition": {
           "entityName": "Comment",
           "schema": {
             "$ref": "#/backend/entities/Comment"
           },
-          "description": "Stores comments made by participants. Includes denormalized participantId for authorization independence.",
-          "params": [
-            {
-              "name": "participantId",
-              "description": "The unique identifier for the participant."
-            },
-            {
-              "name": "commentId",
-              "description": "The unique identifier for the comment."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/participants/{participantId}/leaderboardEntry",
-        "definition": {
-          "entityName": "LeaderboardEntry",
-          "schema": {
-            "$ref": "#/backend/entities/LeaderboardEntry"
-          },
-          "description": "Stores leaderboard entry. Includes denormalized participantId for authorization independence.",
-          "params": [
-            {
-              "name": "participantId",
-              "description": "The unique identifier for the participant."
-            }
-          ]
+          "description": "Stores comments made by participants."
         }
       }
-    ],
-    "reasoning": "The Firestore data structure is designed to support the Bijoy Ullash giveaway application, focusing on scalability, security, and ease of management.  The structure leverages denormalization to ensure Authorization Independence, which is critical for maintaining data integrity and simplifying security rules. Each top-level collection is structurally segregated based on access patterns. This approach allows for more maintainable and secure rules, preventing complex logic. \n\n*Participants*: Participants are stored in a top-level collection called `participants`. Each document represents a participant and includes all necessary data like name, mobile, registration date, share count, coupon code, referral source, and invalidated status.  Storing all participant data directly in each document eliminates the need for subcollections or additional reads for basic participant information.\n\n*Comments*:  Comments are stored in a subcollection under each participant document (`/participants/{participantId}/comments/{commentId}`).  This structure allows efficient retrieval of comments for a specific participant. The `participantId` is denormalized into each comment document to ensure that comments can be efficiently queried and associated with the correct participant without needing additional `get()` calls.\n\n*Leaderboard*: Leaderboard entries are stored in a subcollection under each participant (`/participants/{participantId}/leaderboardEntry`). Each entry contains the participant's share count, rank, and last updated timestamp. This approach ensures quick reads for leaderboard data and allows for efficient updates.\n\nAuthorization Independence: Achieved primarily through denormalization.  For instance, the `comments` subcollection includes the `participantId` within each comment document.  This design avoids the need to `get()` the parent participant document to verify ownership or access rights.  It enables atomic operations and keeps rules simple, focusing on the existence of data relative to the authenticated user.\n\nQuerying and Performance (QAPs): \n*   List Participants: The structure enables efficient listing of participants, essential for administrative purposes (e.g., invalidating bot signups). By storing all participant data in a single collection, simple queries can filter participants based on criteria like registration date or referral source, without requiring complex joins or subqueries.\n*   Display Leaderboard: The leaderboard structure supports fast retrieval of leaderboard rankings. Since each participant has its own LeaderboardEntry document, the leaderboard can be reconstructed with minimal reads by querying and aggregating the relevant entries.\n*   Moderate Comments: The hierarchical structure allows moderators to efficiently access comments associated with a specific participant. This is important for identifying and removing inappropriate comments or addressing user concerns, contributing to a safer and more engaging user experience."
+    ]
   }
 }
