@@ -2,12 +2,11 @@
 
 import { useCollection } from '@/firebase/firestore/use-collection';
 import { collection, query, orderBy } from 'firebase/firestore';
-import { useFirestore } from '@/firebase/provider';
+import { useFirestore, useMemoFirebase } from '@/firebase/provider';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { toBengaliDigits } from '@/lib/utils';
-import { useMemo } from 'react';
 
 type Participant = {
   id: string;
@@ -21,7 +20,7 @@ type Participant = {
 
 export default function AdminPage() {
   const firestore = useFirestore();
-  const participantsCollection = useMemo(() => {
+  const participantsCollection = useMemoFirebase(() => {
     if (!firestore) return null;
     return query(collection(firestore, 'participants'), orderBy('registrationDate', 'desc'));
    }, [firestore]);
@@ -29,6 +28,7 @@ export default function AdminPage() {
   const { data: participants, isLoading } = useCollection<Participant>(participantsCollection);
 
   const formatDate = (dateString: string) => {
+    if (!dateString) return '';
     const date = new Date(dateString);
     return new Intl.DateTimeFormat('bn-BD', {
       year: 'numeric',
