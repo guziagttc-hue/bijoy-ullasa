@@ -7,7 +7,7 @@ export default function Footer() {
     const router = useRouter();
 
     const handleClick = () => {
-        router.push('/admin');
+        router.push('/admin/login');
     };
 
     return (

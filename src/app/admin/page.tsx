@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useCollection } from '@/firebase/firestore/use-collection';
@@ -7,6 +8,9 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { toBengaliDigits } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
+import { useAuthContext } from './layout';
+import { LogOut } from 'lucide-react';
 
 type Participant = {
   id: string;
@@ -20,6 +24,7 @@ type Participant = {
 
 export default function AdminPage() {
   const firestore = useFirestore();
+  const { logout } = useAuthContext();
   const participantsCollection = useMemoFirebase(() => {
     if (!firestore) return null;
     return query(collection(firestore, 'participants'), orderBy('registrationDate', 'desc'));
@@ -42,7 +47,12 @@ export default function AdminPage() {
   return (
     <div className="min-h-screen bg-gray-100 p-4 sm:p-6 lg:p-8">
       <div className="mx-auto max-w-7xl">
-        <h1 className="mb-6 text-center text-3xl font-bold">অ্যাডমিন প্যানেল</h1>
+        <div className="flex justify-between items-center mb-6">
+            <h1 className="text-center text-3xl font-bold">অ্যাডমিন প্যানেল</h1>
+            <Button onClick={logout} variant="destructive">
+                <LogOut className="mr-2 h-4 w-4" /> লগ আউট
+            </Button>
+        </div>
         <Card>
           <CardHeader>
             <CardTitle>অংশগ্রহণকারীদের তালিকা</CardTitle>
