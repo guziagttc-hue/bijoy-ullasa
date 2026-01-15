@@ -1,7 +1,7 @@
 
 import { Button } from '@/components/ui/button';
 import {
-  Flag,
+  Heart,
   Star,
   Award,
   Gift,
@@ -20,7 +20,7 @@ export default function HomePage({ onParticipate }: HomePageProps) {
         <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-bdRed to-bdGreen"></div>
         <div className="relative inline-block mb-4">
           <div className="w-24 h-24 bg-gray-50 rounded-full border-4 border-bdGreen/10 flex items-center justify-center animate-bounce-slow mx-auto">
-            <Flag
+            <Heart
               className="text-bdRed drop-shadow-sm"
               width="48"
               height="48"
@@ -34,7 +34,7 @@ export default function HomePage({ onParticipate }: HomePageProps) {
           />
         </div>
         <h2 className="text-3xl font-black text-gray-900 mb-2 leading-tight">
-          ১৬ই ডিসেম্বর <br /> <span className="text-bdRed">বিজয় উল্লাস ২০২৫</span>
+          ১৪ই ফেব্রুয়ারি <br /> <span className="text-bdRed">ভ্যালেন্টাইনস ২০২৫</span>
         </h2>
         <div className="inline-block bg-bdGreen/10 px-4 py-1.5 rounded-lg mb-4">
           <span className="text-sm font-extrabold text-bdGreenDark uppercase tracking-wider">
@@ -42,7 +42,7 @@ export default function HomePage({ onParticipate }: HomePageProps) {
           </span>
         </div>
         <p className="text-gray-700 text-base font-bold leading-relaxed">
-          বিজয়ের আনন্দ ছড়িয়ে দিন এবং <br />{' '}
+          ভালোবাসা ছড়িয়ে দিন এবং <br />{' '}
           <span className="text-bdRed underline decoration-2 underline-offset-2">
             আকর্ষণীয় পুরস্কার জিতে নিন!
           </span>

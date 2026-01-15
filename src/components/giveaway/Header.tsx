@@ -1,5 +1,5 @@
 
-import { Flag } from 'lucide-react';
+import { Heart } from 'lucide-react';
 
 export default function Header() {
   return (
@@ -8,11 +8,11 @@ export default function Header() {
       <div className="absolute bottom-0 right-0 w-32 h-32 bg-bdRed rounded-full translate-x-10 translate-y-10 opacity-40 blur-2xl"></div>
       <div className="relative z-10 flex flex-col items-center justify-center text-center">
         <div className="flex items-center gap-2 mb-2">
-          <Flag className="text-bdRed fill-bdRed" width="32" height="32" />
-          <h1 className="text-3xl font-bold tracking-wider">বিজয় উল্লাস ২০২৫</h1>
+          <Heart className="text-bdRed fill-bdRed" width="32" height="32" />
+          <h1 className="text-3xl font-bold tracking-wider">ভ্যালেন্টাইনস ২০২৫</h1>
         </div>
         <p className="text-emerald-100 text-sm md:text-base font-medium">
-          ১৬ই ডিসেম্বর মহান বিজয় দিবস উপলক্ষে বিশাল ধামাকা!
+          ১৪ই ফেব্রুয়ারি ভালোবাসা দিবস উপলক্ষে বিশাল ধামাকা!
         </p>
       </div>
     </header>

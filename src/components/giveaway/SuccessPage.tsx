@@ -19,7 +19,7 @@ export default function SuccessPage({ user, couponCode }: SuccessPageProps) {
       <h2 className="text-3xl font-bold text-bdGreen mb-2">অভিনন্দন!</h2>
       <h3 className="text-xl font-semibold text-gray-700 mb-4">{user.name}</h3>
       <p className="text-gray-600 mb-6">
-        আপনি সফলভাবে প্রতিযোগিতায় অংশগ্রহণ করেছেন। ২০ই ডিসেম্বর ফলাফল জানানো হবে।
+        আপনি সফলভাবে প্রতিযোগিতায় অংশগ্রহণ করেছেন। ২০শে ফেব্রুয়ারি ফলাফল জানানো হবে।
       </p>
       <div className="bg-gradient-to-r from-bdGreen to-bdGreenDark text-white p-4 rounded-xl shadow-lg mb-8 transform hover:scale-105 transition-transform duration-300">
         <div className="flex items-center justify-center gap-2 mb-1">

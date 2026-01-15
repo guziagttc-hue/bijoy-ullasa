@@ -39,7 +39,7 @@ export default function ShareChallenge({ user, shares, onShare, onComplete }: Sh
     if (shares >= TARGET_SHARES) return;
 
     const currentUrl = encodeURIComponent(window.location.href);
-    const message = encodeURIComponent(`বিজয় উল্লাস ২০২৫! আমি অংশগ্রহণ করেছি, আপনিও অংশ নিন এবং জিতে নিন আইফোন! #JoyBangla`);
+    const message = encodeURIComponent(`ভ্যালেন্টাইনস ২০২৫! আমি অংশগ্রহণ করেছি, আপনিও অংশ নিন এবং জিতে নিন আইফোন! #ValentinesDay`);
     let shareUrl = '';
 
     switch(platform) {
@@ -55,7 +55,7 @@ export default function ShareChallenge({ user, shares, onShare, onComplete }: Sh
         case 'native':
              if (navigator.share) {
                 navigator.share({
-                    title: 'বিজয় উল্লাস ২০২৫',
+                    title: 'ভ্যালেন্টাইনস ২০২৫',
                     text: decodeURIComponent(message),
                     url: window.location.href
                 }).then(() => onShare()).catch(console.error);

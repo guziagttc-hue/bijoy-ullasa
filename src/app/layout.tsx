@@ -4,8 +4,8 @@ import { Toaster } from '@/components/ui/toaster';
 import { FirebaseClientProvider } from '@/firebase/client-provider';
 
 export const metadata: Metadata = {
-  title: 'বিজয় উল্লাস গিভএওয়ে - ১৬ই ডিসেম্বর',
-  description: '১৬ই ডিসেম্বর মহান বিজয় দিবস উপলক্ষে বিশাল ধামাকা!',
+  title: '১৪ই ফেব্রুয়ারি গিভএওয়ে - ভালোবাসা দিবস',
+  description: 'ভালোবাসা দিবস উপলক্ষে বিশেষ গিভএওয়ে!',
 };
 
 export default function RootLayout({
