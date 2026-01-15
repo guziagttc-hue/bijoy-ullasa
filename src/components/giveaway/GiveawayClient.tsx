@@ -62,17 +62,19 @@ export default function GiveawayClient() {
       const fullUser = { ...localUser, uid: firebaseUser.uid };
       setLocalUser(fullUser);
 
-      const participantRef = doc(firestore, 'participants', firebaseUser.uid);
-      const participantData = {
-        id: firebaseUser.uid,
-        name: fullUser.name,
-        mobile: fullUser.mobile,
-        registrationDate: new Date().toISOString(),
-        shareCount: 0,
-        couponCode: '',
-        invalidated: false,
-      };
-      setDocumentNonBlocking(participantRef, participantData, { merge: true });
+      if (firestore) {
+          const participantRef = doc(firestore, 'participants', firebaseUser.uid);
+          const participantData = {
+            id: firebaseUser.uid,
+            name: fullUser.name,
+            mobile: fullUser.mobile,
+            registrationDate: new Date().toISOString(),
+            shareCount: 0,
+            couponCode: '',
+            invalidated: false,
+          };
+          setDocumentNonBlocking(participantRef, participantData, { merge: true });
+      }
     }
   }, [firebaseUser, localUser, firestore]);
 
@@ -97,7 +99,7 @@ export default function GiveawayClient() {
   const handlePostComment = (text: string) => {
     if (user && firestore) {
       const commentsRef = collection(firestore, 'comments');
-      const newComment: Omit<Comment, 'id'> = {
+      const newComment: Omit<Comment, 'id' | 'timestamp'> & { timestamp: any } = {
         participantId: user.uid,
         name: user.name,
         text,
