@@ -11,7 +11,7 @@ import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
 import { setDocumentNonBlocking, addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { collection, doc } from 'firebase/firestore';
 import { toBengaliDigits } from '@/lib/utils';
-import { useCollection } from '@/firebase';
+import { useCollection, useDoc } from '@/firebase';
 
 export type Step = 'home' | 'form' | 'challenge' | 'success';
 
@@ -21,6 +21,15 @@ export type Comment = {
   name: string;
   text: string;
   timestamp: string;
+};
+export type Participant = {
+  id: string;
+  name: string;
+  mobile: string;
+  registrationDate: string;
+  shareCount: number;
+  couponCode: string;
+  invalidated?: boolean;
 };
 
 export default function GiveawayClient() {
@@ -33,7 +42,14 @@ export default function GiveawayClient() {
   const firestore = useFirestore();
   const { user: firebaseUser, isUserLoading } = useUser();
 
-  const user = localUser || (firebaseUser ? { name: firebaseUser.displayName || 'অংশগ্রহণকারী', mobile: '', uid: firebaseUser.uid } : null);
+  const participantDocRef = useMemoFirebase(() => {
+    if (!firestore || !firebaseUser) return null;
+    return doc(firestore, 'participants', firebaseUser.uid);
+  }, [firestore, firebaseUser]);
+
+  const { data: participantData, isLoading: isLoadingParticipant } = useDoc<Participant>(participantDocRef);
+
+  const user = localUser || (participantData ? { name: participantData.name, mobile: participantData.mobile, uid: participantData.id } : null) || (firebaseUser ? { name: firebaseUser.displayName || 'অংশগ্রহণকারী', mobile: '', uid: firebaseUser.uid } : null);
 
   const commentsCollection = useMemoFirebase(() => {
     if (!firestore) return null;
@@ -41,6 +57,24 @@ export default function GiveawayClient() {
   }, [firestore]);
 
   const { data: comments, isLoading: isLoadingComments } = useCollection<Comment>(commentsCollection);
+  
+  useEffect(() => {
+    if (isUserLoading || isLoadingParticipant) return;
+
+    if (participantData) {
+      setLocalUser({ name: participantData.name, mobile: participantData.mobile, uid: participantData.id });
+      setShares(participantData.shareCount || 0);
+      setCouponCode(participantData.couponCode || '');
+      
+      if (participantData.couponCode) {
+        setStep('success');
+      } else if (participantData.name) {
+        setStep('challenge');
+      }
+    } else {
+      setStep('home');
+    }
+  }, [participantData, isUserLoading, isLoadingParticipant]);
 
   const handleRegistrationSuccess = async (newUser: { name: string; mobile: string; }) => {
     if (!auth || !firestore) return;
@@ -79,22 +113,25 @@ export default function GiveawayClient() {
   }, [firebaseUser, localUser, firestore]);
 
   const handleShare = useCallback(() => {
-    if (shares < 4) {
-      setShares((prev) => prev + 1);
+    const newShareCount = shares + 1;
+    setShares(newShareCount);
+    if(user && firestore) {
+      const participantRef = doc(firestore, 'participants', user.uid);
+      setDocumentNonBlocking(participantRef, { shareCount: newShareCount }, { merge: true });
     }
-  }, [shares]);
+  }, [shares, user, firestore]);
   
   const handleChallengeComplete = useCallback(() => {
     const newCoupon = 'VICTORY' + Math.floor(1000 + Math.random() * 9000);
     setCouponCode(newCoupon);
     if(user && firestore) {
       const participantRef = doc(firestore, 'participants', user.uid);
-      setDocumentNonBlocking(participantRef, { couponCode: newCoupon, shareCount: shares + 1 }, { merge: true });
+      setDocumentNonBlocking(participantRef, { couponCode: newCoupon }, { merge: true });
     }
     setTimeout(() => {
         setStep('success');
     }, 1500)
-  }, [user, firestore, shares]);
+  }, [user, firestore]);
 
   const handlePostComment = (text: string) => {
     if (user && firestore) {
@@ -120,6 +157,9 @@ export default function GiveawayClient() {
   const totalCommentsBengali = useMemo(() => toBengaliDigits(comments?.length || 0), [comments]);
 
   const renderStep = () => {
+    if (isUserLoading || isLoadingParticipant) {
+      return <div className="text-center p-10">লোড হচ্ছে...</div>;
+    }
     switch (step) {
       case 'form':
         return <RegistrationForm onRegistrationSuccess={handleRegistrationSuccess} />;
