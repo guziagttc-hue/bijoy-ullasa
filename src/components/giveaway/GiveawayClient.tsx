@@ -9,7 +9,7 @@ import SocialProof from './SocialProof';
 import { useUser, useAuth, useFirestore, useMemoFirebase } from '@/firebase';
 import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
 import { setDocumentNonBlocking, addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
-import { collection, doc } from 'firebase/firestore';
+import { collection, doc, query, orderBy, limit } from 'firebase/firestore';
 import { toBengaliDigits } from '@/lib/utils';
 import { useCollection, useDoc } from '@/firebase';
 
@@ -58,6 +58,17 @@ export default function GiveawayClient() {
 
   const { data: comments, isLoading: isLoadingComments } = useCollection<Comment>(commentsCollection);
   
+  const leaderboardQuery = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return query(
+      collection(firestore, 'participants'),
+      orderBy('shareCount', 'desc'),
+      limit(3)
+    );
+  }, [firestore]);
+
+  const { data: topParticipants, isLoading: isLoadingLeaderboard } = useCollection<Participant>(leaderboardQuery);
+
   useEffect(() => {
     if (isUserLoading || isLoadingParticipant) return;
 
@@ -182,6 +193,8 @@ export default function GiveawayClient() {
             comments={formattedComments} 
             onPostComment={handlePostComment}
             totalCommentsBengali={totalCommentsBengali}
+            topParticipants={topParticipants || []}
+            isLoadingLeaderboard={isLoadingLeaderboard}
         />
       )}
     </div>
