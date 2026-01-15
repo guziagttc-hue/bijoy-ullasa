@@ -32,6 +32,19 @@ export type Participant = {
   invalidated?: boolean;
 };
 
+const MOCK_TOP_PARTICIPANTS: Participant[] = [
+  { id: '1', name: 'মোঃ আরিফুল ইসলাম', mobile: '', registrationDate: '', shareCount: 838, couponCode: '' },
+  { id: '2', name: 'সুরাইয়া আক্তার', mobile: '', registrationDate: '', shareCount: 752, couponCode: '' },
+  { id: '3', name: 'খালেদ আহমেদ', mobile: '', registrationDate: '', shareCount: 691, couponCode: '' },
+];
+
+const MOCK_COMMENTS: Comment[] = [
+    { participantId: '4', name: 'আকাশ', text: 'খুবই সুন্দর একটি আয়োজন।', timestamp: new Date(Date.now() - 1 * 60000).toISOString() },
+    { participantId: '5', name: 'নদী', text: 'আমি কি জিততে পারবো?', timestamp: new Date(Date.now() - 5 * 60000).toISOString() },
+    { participantId: '6', name: 'সাগর', text: 'অপেক্ষা করছি ফলাফলের জন্য।', timestamp: new Date(Date.now() - 10 * 60000).toISOString() },
+];
+
+
 export default function GiveawayClient() {
   const [step, setStep] = useState<Step>('home');
   const [localUser, setLocalUser] = useState<User | null>(null);
@@ -157,15 +170,29 @@ export default function GiveawayClient() {
     }
   };
   
-  const formattedComments = useMemo(() => {
-    return (comments || []).map(c => ({
-      ...c,
-      time: new Date(c.timestamp).toLocaleTimeString('bn-BD', { hour: 'numeric', minute: 'numeric' })
-    })).sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
+  const allComments = useMemo(() => {
+    const combined = [...MOCK_COMMENTS, ...(comments || [])];
+    const uniqueComments = Array.from(new Map(combined.map(c => [c.participantId + c.timestamp, c])).values());
+    return uniqueComments;
   }, [comments]);
 
 
-  const totalCommentsBengali = useMemo(() => toBengaliDigits(comments?.length || 0), [comments]);
+  const formattedComments = useMemo(() => {
+    return (allComments).map(c => ({
+      ...c,
+      time: new Date(c.timestamp).toLocaleTimeString('bn-BD', { hour: 'numeric', minute: 'numeric' })
+    })).sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
+  }, [allComments]);
+  
+  const displayTopParticipants = useMemo(() => {
+    if (topParticipants && topParticipants.length > 0) {
+      return topParticipants;
+    }
+    return MOCK_TOP_PARTICIPANTS;
+  }, [topParticipants]);
+
+
+  const totalCommentsBengali = useMemo(() => toBengaliDigits(1256), []);
 
   const renderStep = () => {
     if (isUserLoading || isLoadingParticipant) {
@@ -193,10 +220,12 @@ export default function GiveawayClient() {
             comments={formattedComments} 
             onPostComment={handlePostComment}
             totalCommentsBengali={totalCommentsBengali}
-            topParticipants={topParticipants || []}
+            topParticipants={displayTopParticipants}
             isLoadingLeaderboard={isLoadingLeaderboard}
         />
       )}
     </div>
   );
 }
+
+    
