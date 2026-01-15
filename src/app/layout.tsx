@@ -4,7 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { FirebaseClientProvider } from '@/firebase/client-provider';
 
 export const metadata: Metadata = {
-  title: 'ভ্যালেন্টাইন\'স ডে গিভঅ্যাওয়ে ২০২৫',
+  title: 'ভ্যালেন্টাইন\'স ডে গিভঅ্যাওয়ে ২০২৬',
   description: 'ভ্যালেন্টাইন\'স ডে উপলক্ষে বিশেষ গিভঅ্যাওয়ে!',
 };
 

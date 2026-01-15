@@ -33,7 +33,7 @@ export default function HomePage({ onParticipate }: HomePageProps) {
           />
         </div>
         <h2 className="text-3xl font-black text-gray-900 mb-2 leading-tight">
-          ১৪ই ফেব্রুয়ারি <br /> <span className="text-bdRed">ভ্যালেন্টাইন'স ২০২৫</span>
+          ১৪ই ফেব্রুয়ারি <br /> <span className="text-bdRed">ভ্যালেন্টাইন'স ২০২৬</span>
         </h2>
         <div className="inline-block bg-bdGreen/10 px-4 py-1.5 rounded-lg mb-4">
           <span className="text-sm font-extrabold text-bdGreenDark uppercase tracking-wider">

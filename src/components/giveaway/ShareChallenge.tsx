@@ -25,7 +25,7 @@ type ShareChallengeProps = {
 
 const TARGET_SHARES = 4;
 
-export default function ShareChallenge({ user, shares, onShare, onComplete }: ShareChallengeProps) {
+export default function ShareChallenge({ user, shares, onComplete, onShare }: ShareChallengeProps) {
 
   const percentage = Math.min((shares / TARGET_SHARES) * 100, 100);
 
@@ -39,7 +39,7 @@ export default function ShareChallenge({ user, shares, onShare, onComplete }: Sh
     if (shares >= TARGET_SHARES) return;
 
     const currentUrl = encodeURIComponent(window.location.href);
-    const message = encodeURIComponent(`ভ্যালেন্টাইন'স ২০২৫! আমি অংশগ্রহণ করেছি, আপনিও করুন আর জিতে নিন একটি আইফোন! #ValentinesDay`);
+    const message = encodeURIComponent(`ভ্যালেন্টাইন'স ২০২৬! আমি অংশগ্রহণ করেছি, আপনিও করুন আর জিতে নিন একটি আইফোন! #ValentinesDay`);
     let shareUrl = '';
 
     switch(platform) {
@@ -55,7 +55,7 @@ export default function ShareChallenge({ user, shares, onShare, onComplete }: Sh
         case 'native':
              if (navigator.share) {
                 navigator.share({
-                    title: 'ভ্যালেন্টাইন\'স ২০২৫',
+                    title: 'ভ্যালেন্টাইন\'স ২০২৬',
                     text: decodeURIComponent(message),
                     url: window.location.href
                 }).then(() => onShare()).catch(console.error);
