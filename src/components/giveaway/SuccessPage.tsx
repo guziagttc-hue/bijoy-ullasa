@@ -16,24 +16,24 @@ export default function SuccessPage({ user, couponCode }: SuccessPageProps) {
       <div className="inline-flex items-center justify-center w-20 h-20 bg-green-100 rounded-full mb-6">
         <CheckCircle className="text-bdGreen" width="40" height="40" />
       </div>
-      <h2 className="text-3xl font-bold text-bdGreen mb-2">অভিনন্দন!</h2>
+      <h2 className="text-3xl font-bold text-bdGreen mb-2">Congratulations!</h2>
       <h3 className="text-xl font-semibold text-gray-700 mb-4">{user.name}</h3>
       <p className="text-gray-600 mb-6">
-        আপনি সফলভাবে প্রতিযোগিতায় অংশগ্রহণ করেছেন। ২০শে ফেব্রুয়ারি ফলাফল জানানো হবে।
+        You have successfully participated in the competition. The results will be announced on February 20th.
       </p>
       <div className="bg-gradient-to-r from-bdGreen to-bdGreenDark text-white p-4 rounded-xl shadow-lg mb-8 transform hover:scale-105 transition-transform duration-300">
         <div className="flex items-center justify-center gap-2 mb-1">
           <Trophy className="text-yellow-300" width="24" height="24" />
-          <span className="font-bold text-lg">আপনার কুপন কোড</span>
+          <span className="font-bold text-lg">Your Coupon Code</span>
         </div>
         <div className="text-2xl font-mono tracking-widest font-bold text-yellow-300">
           {couponCode}
         </div>
-        <p className="text-xs text-green-200 mt-1">এটি স্ক্রিনশট দিয়ে রাখুন</p>
+        <p className="text-xs text-green-200 mt-1">Take a screenshot of this</p>
       </div>
       <div className="flex items-center justify-center gap-2 text-gray-500 text-sm">
         <MessageSquare width="16" height="16" />
-        <span>নিচে একটি কমেন্ট করে আপনার উপস্থিতি জানান দিন 👇</span>
+        <span>Announce your presence by leaving a comment below 👇</span>
       </div>
     </div>
   );

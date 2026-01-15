@@ -34,17 +34,17 @@ export default function HomePage({ onParticipate }: HomePageProps) {
           />
         </div>
         <h2 className="text-3xl font-black text-gray-900 mb-2 leading-tight">
-          ১৪ই ফেব্রুয়ারি <br /> <span className="text-bdRed">ভ্যালেন্টাইনস ২০২৫</span>
+          February 14 <br /> <span className="text-bdRed">Valentine's 2025</span>
         </h2>
         <div className="inline-block bg-bdGreen/10 px-4 py-1.5 rounded-lg mb-4">
           <span className="text-sm font-extrabold text-bdGreenDark uppercase tracking-wider">
-            গিভএওয়ে ক্যাম্পেইন
+            Giveaway Campaign
           </span>
         </div>
         <p className="text-gray-700 text-base font-bold leading-relaxed">
-          ভালোবাসা ছড়িয়ে দিন এবং <br />{' '}
+          Spread love and <br />{' '}
           <span className="text-bdRed underline decoration-2 underline-offset-2">
-            আকর্ষণীয় পুরস্কার জিতে নিন!
+            win attractive prizes!
           </span>
         </p>
       </div>
@@ -52,7 +52,7 @@ export default function HomePage({ onParticipate }: HomePageProps) {
       <div className="flex items-center justify-center gap-3 mb-5">
         <Award className="text-bdGreenDark" width="24" height="24" />
         <h3 className="font-black text-xl text-gray-800 uppercase tracking-wide">
-          আজকের পুরস্কার
+          Today's Prize
         </h3>
       </div>
       <div className="space-y-4 mb-10">
@@ -62,11 +62,11 @@ export default function HomePage({ onParticipate }: HomePageProps) {
           </div>
           <div>
             <div className="text-[10px] font-bold bg-bdRed text-white px-2 py-0.5 rounded w-fit mb-1">
-              ১ম পুরস্কার
+              1st Prize
             </div>
             <h4 className="font-black text-gray-900 text-xl">iPhone 15</h4>
             <p className="text-gray-600 font-bold text-xs mt-0.5">
-              মোট ১০ জন বিজয়ী
+              Total 10 winners
             </p>
           </div>
         </div>
@@ -76,11 +76,11 @@ export default function HomePage({ onParticipate }: HomePageProps) {
           </div>
           <div>
             <div className="text-[10px] font-bold bg-bdGreen text-white px-2 py-0.5 rounded w-fit mb-1">
-              ২য় পুরস্কার
+              2nd Prize
             </div>
-            <h4 className="font-black text-gray-900 text-xl">১০,০০০ টাকা</h4>
+            <h4 className="font-black text-gray-900 text-xl">10,000 Taka</h4>
             <p className="text-gray-600 font-bold text-xs mt-0.5">
-              নিশ্চিত ক্যাশ প্রাইজ
+              Guaranteed Cash Prize
             </p>
           </div>
         </div>
@@ -90,7 +90,7 @@ export default function HomePage({ onParticipate }: HomePageProps) {
         onClick={onParticipate}
         className="w-full bg-bdRed hover:bg-red-700 text-white font-black py-4 rounded-xl shadow-[0_4px_14px_0_rgba(244,42,65,0.39)] hover:shadow-[0_6px_20px_rgba(244,42,65,0.23)] hover:-translate-y-1 transition-all flex items-center justify-center gap-3 text-lg border-b-4 border-red-900 cursor-pointer h-auto"
       >
-        অংশগ্রহণ করুন <ArrowRight width="24" height="24" strokeWidth="3" />
+        Participate Now <ArrowRight width="24" height="24" strokeWidth="3" />
       </Button>
     </div>
   );

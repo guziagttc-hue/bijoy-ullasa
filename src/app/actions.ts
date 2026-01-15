@@ -7,8 +7,8 @@ import { getAuth, signInAnonymously } from 'firebase/auth';
 import { initializeFirebase } from '@/firebase';
 
 const FormSchema = z.object({
-  name: z.string().min(2, { message: 'অনুগ্রহ করে একটি সঠিক নাম লিখুন।' }),
-  mobile: z.string().regex(/^[0-9]{11}$/, { message: 'সঠিক ১১ ডিজিটের মোবাইল নাম্বার দিন।' }),
+  name: z.string().min(2, { message: 'Please enter a valid name.' }),
+  mobile: z.string().regex(/^[0-9]{11}$/, { message: 'Please enter a valid 11-digit mobile number.' }),
 });
 
 export type RegistrationState = {
@@ -30,7 +30,7 @@ export async function registerUserAction(
     const firstError = Object.values(validatedFields.error.flatten().fieldErrors)[0]?.[0];
     return {
       success: false,
-      message: firstError || 'অনুগ্রহ করে ফর্মটি সঠিকভাবে পূরণ করুন।',
+      message: firstError || 'Please fill out the form correctly.',
     };
   }
 
@@ -47,7 +47,7 @@ export async function registerUserAction(
     if (botDetectionResult.isBot) {
       return {
         success: false,
-        message: `দুঃখিত, আপনার অংশগ্রহণটি বট হিসাবে সনাক্ত করা হয়েছে। কারণ: ${botDetectionResult.reason}`,
+        message: `Sorry, your entry has been detected as a bot. Reason: ${botDetectionResult.reason}`,
       };
     }
     
@@ -58,7 +58,7 @@ export async function registerUserAction(
 
     return {
       success: true,
-      message: 'রেজিস্ট্রেশন সফল!',
+      message: 'Registration successful!',
       // We will create the user on the client side after this action succeeds
       user: { name, mobile, uid: '' },
     };
@@ -66,7 +66,7 @@ export async function registerUserAction(
     console.error('Error during registration:', error);
     return {
       success: false,
-      message: 'একটি অপ্রত্যাশিত ত্রুটি ঘটেছে। অনুগ্রহ করে আবার চেষ্টা করুন।',
+      message: 'An unexpected error occurred. Please try again.',
     };
   }
 }

@@ -38,14 +38,14 @@ export default function Comments({ user, comments, onPostComment, totalCommentsB
   return (
     <div className="bg-white rounded-xl shadow-md p-6 w-full max-w-lg mx-auto mt-6 mb-12">
       <h3 className="font-bold text-gray-800 mb-4 flex items-center gap-2">
-        <MessageCircle className="text-bdGreen" width="20" height="20" /> মন্তব্য করুন ({totalCommentsBengali})
+        <MessageCircle className="text-bdGreen" width="20" height="20" /> Comments ({totalCommentsBengali})
       </h3>
       <form onSubmit={handleSubmit} className="flex gap-2 mb-6">
         <Input
           type="text"
           value={commentText}
           onChange={(e) => setCommentText(e.target.value)}
-          placeholder={user ? "আপনার মন্তব্য লিখুন..." : "মন্তব্য করতে প্রথমে অংশগ্রহণ করুন"}
+          placeholder={user ? "Write your comment..." : "Participate first to comment"}
           disabled={!user}
           className="flex-1 border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:border-bdGreen text-sm disabled:bg-gray-100 disabled:cursor-not-allowed h-auto"
         />

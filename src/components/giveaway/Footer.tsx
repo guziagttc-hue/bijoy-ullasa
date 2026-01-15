@@ -25,7 +25,7 @@ export default function Footer() {
             onClick={handleClick}
             title="Go to Admin Panel"
         >
-            <p>© ২০২৫ ভ্যালেন্টাইনস ক্যাম্পেইন। সর্বস্বত্ব সংরক্ষিত।</p>
+            <p>© 2025 Valentine's Campaign. All rights reserved.</p>
         </footer>
     )
 }
