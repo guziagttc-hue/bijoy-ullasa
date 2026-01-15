@@ -4,8 +4,8 @@ import { Toaster } from '@/components/ui/toaster';
 import { FirebaseClientProvider } from '@/firebase/client-provider';
 
 export const metadata: Metadata = {
-  title: 'Valentine\'s Day Giveaway 2025',
-  description: 'Special giveaway for Valentine\'s Day!',
+  title: 'ভ্যালেন্টাইন\'স ডে গিভঅ্যাওয়ে ২০২৫',
+  description: 'ভ্যালেন্টাইন\'স ডে উপলক্ষে বিশেষ গিভঅ্যাওয়ে!',
 };
 
 export default function RootLayout({
@@ -14,7 +14,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="bn">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

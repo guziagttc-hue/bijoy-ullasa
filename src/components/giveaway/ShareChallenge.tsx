@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect } from 'react';
@@ -10,6 +9,7 @@ import {
   Share2,
   Copy,
 } from 'lucide-react';
+import { toBengaliDigits } from '@/lib/utils';
 
 type User = {
     name: string;
@@ -39,7 +39,7 @@ export default function ShareChallenge({ user, shares, onShare, onComplete }: Sh
     if (shares >= TARGET_SHARES) return;
 
     const currentUrl = encodeURIComponent(window.location.href);
-    const message = encodeURIComponent(`Valentine's 2025! I participated, you should too and win an iPhone! #ValentinesDay`);
+    const message = encodeURIComponent(`ভ্যালেন্টাইন'স ২০২৫! আমি অংশগ্রহণ করেছি, আপনিও করুন আর জিতে নিন একটি আইফোন! #ValentinesDay`);
     let shareUrl = '';
 
     switch(platform) {
@@ -55,17 +55,17 @@ export default function ShareChallenge({ user, shares, onShare, onComplete }: Sh
         case 'native':
              if (navigator.share) {
                 navigator.share({
-                    title: 'Valentine\'s 2025',
+                    title: 'ভ্যালেন্টাইন\'স ২০২৫',
                     text: decodeURIComponent(message),
                     url: window.location.href
                 }).then(() => onShare()).catch(console.error);
             } else {
-                alert("Share option is not available on your device. Please copy the link.");
+                alert("আপনার ডিভাইসে শেয়ার করার অপশন নেই। অনুগ্রহ করে লিঙ্কটি কপি করুন।");
             }
             return;
         case 'copy':
              navigator.clipboard.writeText(`${decodeURIComponent(message)} ${window.location.href}`);
-             alert("Link copied! Send it to your friends.");
+             alert("লিঙ্ক কপি করা হয়েছে! আপনার বন্ধুদের কাছে পাঠিয়ে দিন।");
              onShare();
              return;
     }
@@ -83,20 +83,20 @@ export default function ShareChallenge({ user, shares, onShare, onComplete }: Sh
     <div className="w-full max-w-lg mx-auto bg-white rounded-2xl shadow-xl p-5 md:p-6">
       <div className="text-center mb-6">
         <h3 className="text-lg font-bold text-gray-800">
-          Hello, <span className="text-bdGreen">{user.name}</span>! 👋
+          হ্যালো, <span className="text-bdGreen">{user.name}</span>! 👋
         </h3>
         <p className="text-gray-600 text-sm mt-1">
-          Registration successful! To be the final winner, share with{' '}
-          <span className="font-bold text-bdRed">{TARGET_SHARES}</span> friends.
+          রেজিস্ট্রেশন সফল হয়েছে! চূড়ান্ত বিজয়ী হতে, আপনার{' '}
+          <span className="font-bold text-bdRed">{toBengaliDigits(TARGET_SHARES)}</span> জন বন্ধুর সাথে শেয়ার করুন।
         </p>
       </div>
 
       <div className="mb-6">
         <div className="flex justify-between text-xs font-bold mb-1">
           <span className="text-bdGreen">
-            Shares completed: {shares}/{TARGET_SHARES}
+            শেয়ার সম্পন্ন: {toBengaliDigits(shares)}/{toBengaliDigits(TARGET_SHARES)}
           </span>
-          <span className="text-gray-500">{percentage.toFixed(0)}%</span>
+          <span className="text-gray-500">{toBengaliDigits(Math.round(percentage))}%</span>
         </div>
         <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
           <div
@@ -106,8 +106,8 @@ export default function ShareChallenge({ user, shares, onShare, onComplete }: Sh
         </div>
         <p className="text-[10px] text-center mt-1 text-gray-400">
           {shares >= TARGET_SHARES
-            ? 'Congratulations! You have met the target!'
-            : 'Click the share button to fill the counter'}
+            ? 'অভিনন্দন! আপনি লক্ষ্য পূরণ করেছেন!'
+            : 'কাউন্টারটি পূরণ করতে শেয়ার বাটনে ক্লিক করুন'}
         </p>
       </div>
 
@@ -122,10 +122,10 @@ export default function ShareChallenge({ user, shares, onShare, onComplete }: Sh
           <Send width="16" height="16" /> WhatsApp
         </Button>
         <Button onClick={() => handleShareClick('native')} className="bg-gradient-to-r from-purple-500 to-pink-500 hover:opacity-90 text-white font-bold py-2 px-3 h-auto rounded-lg flex items-center justify-center gap-2 transition-all text-sm cursor-pointer">
-          <Share2 width="16" height="16" /> Others
+          <Share2 width="16" height="16" /> অন্যান্য
         </Button>
         <Button onClick={() => handleShareClick('copy')} className="col-span-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold py-2 px-3 h-auto rounded-lg flex items-center justify-center gap-2 transition-all text-sm cursor-pointer">
-          <Copy width="16" height="16" /> Copy Link
+          <Copy width="16" height="16" /> লিঙ্ক কপি
         </Button>
       </div>
     </div>

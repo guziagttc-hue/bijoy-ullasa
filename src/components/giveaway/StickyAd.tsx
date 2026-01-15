@@ -1,10 +1,9 @@
-
 export default function StickyAd() {
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-t border-gray-200 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] py-2 px-4 animate-fade-in">
       <div className="max-w-md mx-auto flex flex-col items-center justify-center">
         <span className="text-[10px] text-gray-400 uppercase tracking-widest mb-1">
-          Sponsored Advertisement
+          স্পন্সরড বিজ্ঞাপন
         </span>
         <a
           href="https://www.effectivegatecpm.com/xiedchkt?key=56bb4992d3fac02fe4ed2b9ac12a121d"

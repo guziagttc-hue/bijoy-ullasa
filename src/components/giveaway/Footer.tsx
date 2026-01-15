@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useRouter } from 'next/navigation';
@@ -23,9 +22,9 @@ export default function Footer() {
         <footer 
             className="bg-gray-800 text-gray-400 py-6 text-center text-sm pb-28 cursor-pointer"
             onClick={handleClick}
-            title="Go to Admin Panel"
+            title="অ্যাডমিন প্যানেলে যান"
         >
-            <p>© 2025 Valentine's Campaign. All rights reserved.</p>
+            <p>© ২০২৫ ভ্যালেন্টাইন'স ক্যাম্পেইন। সর্বস্বত্ব সংরক্ষিত।</p>
         </footer>
     )
 }
