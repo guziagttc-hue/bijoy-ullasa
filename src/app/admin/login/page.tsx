@@ -45,7 +45,7 @@ export default function AdminLoginPage() {
                   type="text"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  placeholder="mdesaalli74@gmail.com"
+                  placeholder="আপনার ইউজারনেম"
                   required
                   className="pl-10"
                 />
