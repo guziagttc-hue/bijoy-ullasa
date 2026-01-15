@@ -17,7 +17,7 @@ export default function AdminLoginPage() {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    if (username !== 'admin') {
+    if (username !== 'mdesaalli74@gmail.com') {
       setError('ভুল ইউজারনেম');
       return;
     }
@@ -45,7 +45,7 @@ export default function AdminLoginPage() {
                   type="text"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  placeholder="admin"
+                  placeholder="mdesaalli74@gmail.com"
                   required
                   className="pl-10"
                 />

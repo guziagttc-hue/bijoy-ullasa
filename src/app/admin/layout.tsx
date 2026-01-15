@@ -51,7 +51,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
 
   const login = (pass: string) => {
     // In a real app, this would be a secure check against a backend.
-    if (pass === 'admin') {
+    if (pass === 'mdesa1111') {
       try {
         localStorage.setItem('isAdminAuthenticated', 'true');
       } catch (e) {

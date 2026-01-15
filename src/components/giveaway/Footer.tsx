@@ -2,12 +2,21 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+import { useState, useEffect } from 'react';
 
 export default function Footer() {
     const router = useRouter();
+    const [clickCount, setClickCount] = useState(0);
+
+    useEffect(() => {
+        if (clickCount >= 5) {
+            router.push('/admin/login');
+            setClickCount(0); // Reset after navigation
+        }
+    }, [clickCount, router]);
 
     const handleClick = () => {
-        router.push('/admin/login');
+        setClickCount(prevCount => prevCount + 1);
     };
 
     return (
